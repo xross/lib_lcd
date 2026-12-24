@@ -10,12 +10,12 @@ on tile[1]: out buffered port:32 p_mosi = XS1_PORT_1O; // J10 pin 15: LCD SDI an
 on tile[1]: in buffered port:32 p_miso = XS1_PORT_1P; // J16 pin 2: T_DO
 on tile[1]: out port p_ss = XS1_PORT_4A;              // J10 pins 3 and 5: LCD CS and T_CS
 on tile[1]: out port p_lcd_ctrl = XS1_PORT_4B;        // J10 pins 6 and 7: D/C and RESET
-on tile[1]: in port p_touch_irq = XS1_PORT_4C;        // J11 pin 3: T_IRQ (bit 0)
+on tile[1]: in port p_touch_irq = XS1_PORT_8D;        // J16 pin 3: T_IRQ (bit 4)
 on tile[1]: clock spi_clk = XS1_CLKBLK_1;
 
 #define LCD_DEVICE   0
 #define TOUCH_DEVICE 1
-#define TOUCH_IRQ    0x1
+#define TOUCH_IRQ    0x10
 
 static const lcd_spi_config_t lcd_config =
     LCD_SPI_CONFIG_ILI9341_240X320(LCD_DEVICE, LCD_TOUCH_DEMO_LCD_KHZ, 0x1, 0x2);

@@ -250,11 +250,12 @@ Shared SPI example
      - J16 pin 2
      - X1D39, 1P
    * - ``T_IRQ``
-     - J11 pin 3
-     - X1D14, 4C bit 0
+     - J16 pin 3
+     - X1D40, 8D bit 4
 
-Keep the splitter branches short. If the LCD shows incorrect colours or pixels,
-try 25000 kHz for ``LCD_TOUCH_DEMO_LCD_KHZ`` in the example's ``lcd_conf.h``.
+Use port 8D as an input and read only bit 4. Other bits overlap the SPI and
+onboard signals. Keep the splitter branches short. The example uses a 25 MHz
+LCD clock, set by ``LCD_TOUCH_DEMO_LCD_KHZ`` in its ``lcd_conf.h``.
 With the XMOS tools environment active, build and run from the repository root::
 
    cmake -G "Unix Makefiles" -S examples -B build
